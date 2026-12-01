@@ -1,0 +1,11 @@
+{
+  "runtime": "edge",
+  "name": "email-template/update-email-template/[id]",
+  "deploymentTarget": "v8-worker",
+  "entrypoint": "index.js",
+  "assets": [],
+  "framework": {
+    "slug": "nextjs",
+    "version": "14.2.5"
+  }
+}
