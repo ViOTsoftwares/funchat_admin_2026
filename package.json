@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build:prod": "next build",
-    "start:prod": "next start",
+    "build:prod": "dotenv -e .env.prod -- next build",
+    "start:prod": "dotenv -e .env.prod -- next start",
     "build:demo": "dotenv -e .env.demo -- next build",
-    "start:demo": "next start -p 4000"
+    "start:demo": "dotenv -e .env.demo -- next start -p 4000",
+    "pages:build": "dotenv -e .env.prod -- next-on-pages",
+    "pages:build:demo": "dotenv -e .env.demo -- next-on-pages"
   },
   "dependencies": {
     "@emotion/react": "^11.11.4",
@@ -30,6 +32,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@cloudflare/next-on-pages": "^1.13.16",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^20",
     "@types/react": "^18",

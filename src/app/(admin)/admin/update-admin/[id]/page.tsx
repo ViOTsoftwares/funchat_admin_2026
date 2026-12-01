@@ -1,5 +1,7 @@
 "use client";
 
+export const runtime = "edge";
+
 import React, { useEffect, useState } from "react";
 import { InputField, SelectField } from "@/components/UI/Inputs";
 import { isEmpty } from "@/lib/isEmpty";
