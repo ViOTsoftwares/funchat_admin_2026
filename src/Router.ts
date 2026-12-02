@@ -14,6 +14,12 @@ export const menuList: Menu[] = [
     path: "/",
   },
   {
+    label: "User Management",
+    subMenu: [
+      { label: "App Users", path: "/users" },
+    ],
+  },
+  {
     label: "Content",
     subMenu: [
       { label: "All Testimonial", path: "/testimonial" },
@@ -46,12 +52,6 @@ export const menuList: Menu[] = [
       { label: "CMS", path: "/cms" },
       { label: "Site Settings", path: "/settings" },
       { label: "Email Templates", path: "/email-template" },
-    ],
-  },
-  {
-    label: "User Management",
-    subMenu: [
-      { label: "App Users", path: "/users" },
     ],
   },
   {
