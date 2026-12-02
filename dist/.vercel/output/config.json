@@ -1,0 +1,505 @@
+{
+  "version": 3,
+  "daemons": {},
+  "routes": [
+    {
+      "src": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$",
+      "headers": {
+        "Location": "/$1"
+      },
+      "status": 308,
+      "continue": true
+    },
+    {
+      "src": "/_next/__private/trace",
+      "dest": "/404",
+      "status": 404,
+      "continue": true
+    },
+    {
+      "src": "/(?!_next/data(?:/|$))(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "x-nextjs-data"
+          }
+        }
+      ],
+      "continue": true
+    },
+    {
+      "src": "/_next/data/(.*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "append",
+          "target": {
+            "key": "x-nextjs-data"
+          },
+          "args": "1"
+        }
+      ],
+      "continue": true
+    },
+    {
+      "src": "/404/?",
+      "status": 404,
+      "continue": true,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate"
+        }
+      ]
+    },
+    {
+      "src": "/500",
+      "status": 500,
+      "continue": true
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "dest": "/$1",
+      "override": true,
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "override": true,
+      "continue": true
+    },
+    {
+      "continue": true,
+      "src": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!api|_next|favicon.ico).*))(.json)?[\\/#\\?]?$",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate",
+          "value": "6c6f34df79cdc6275f05c7b7efaf0e13"
+        }
+      ],
+      "middlewarePath": "src/middleware",
+      "middlewareRawSrc": [
+        "/((?!api|_next|favicon.ico).*)"
+      ],
+      "override": true
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/index.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/$1.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/index.rsc",
+      "headers": {
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!.+\\.rsc).+?)(?:/)?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/$1.rsc",
+      "headers": {
+        "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "dest": "/$1",
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/index(\\.action|\\.rsc)",
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/\\.prefetch\\.rsc$",
+      "dest": "/__index.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.prefetch\\.rsc$",
+      "dest": "/$1.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/\\.rsc$",
+      "dest": "/index.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.rsc$",
+      "dest": "/$1.rsc",
+      "check": true
+    },
+    {
+      "handle": "resource"
+    },
+    {
+      "src": "/.*",
+      "status": 404
+    },
+    {
+      "handle": "miss"
+    },
+    {
+      "src": "/_next/static/.+",
+      "status": 404,
+      "check": true,
+      "dest": "/_next/static/not-found.txt",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "handle": "rewrite"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/index.json",
+      "continue": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/$1.json",
+      "continue": true
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/admin/update\\-admin/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/admin/update-admin/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/ads/update\\-ad/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/ads/update-ad/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/blogs/update\\-blog/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/blogs/update-blog/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/cms/update\\-cms/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/cms/update-cms/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/community\\-category/update\\-category/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/community-category/update-category/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/community\\-group/update\\-group/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/community-group/update-group/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/email\\-template/update\\-email\\-template/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/email-template/update-email-template/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/games/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/games/[slug]?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/module/update\\-module/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/module/update-module/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/products/update\\-product/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/products/update-product/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/projects/update\\-project/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/projects/update-project/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/testimonial/update\\-testimonial/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "dest": "/testimonial/update-testimonial/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/admin/update\\-admin/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/admin/update-admin/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/admin/update\\-admin/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/admin/update-admin/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/ads/update\\-ad/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/ads/update-ad/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/ads/update\\-ad/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/ads/update-ad/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/blogs/update\\-blog/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/blogs/update-blog/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/blogs/update\\-blog/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/blogs/update-blog/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/cms/update\\-cms/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/cms/update-cms/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/cms/update\\-cms/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/cms/update-cms/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/community\\-category/update\\-category/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/community-category/update-category/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/community\\-category/update\\-category/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/community-category/update-category/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/community\\-group/update\\-group/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/community-group/update-group/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/community\\-group/update\\-group/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/community-group/update-group/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/email\\-template/update\\-email\\-template/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/email-template/update-email-template/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/email\\-template/update\\-email\\-template/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/email-template/update-email-template/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/games/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/games/[slug].rsc?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/games/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/games/[slug]?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/module/update\\-module/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/module/update-module/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/module/update\\-module/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/module/update-module/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/products/update\\-product/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/products/update-product/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/products/update\\-product/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/products/update-product/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/projects/update\\-project/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/projects/update-project/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/projects/update\\-project/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/projects/update-project/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/testimonial/update\\-testimonial/(?<nxtPid>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/testimonial/update-testimonial/[id].rsc?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/testimonial/update\\-testimonial/(?<nxtPid>[^/]+?)(?:/)?$",
+      "dest": "/testimonial/update-testimonial/[id]?nxtPid=$nxtPid"
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "headers": {
+        "x-nextjs-matched-path": "/$1"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "dest": "__next_data_catchall"
+    },
+    {
+      "handle": "hit"
+    },
+    {
+      "src": "/_next/static/(?:[^/]+/pages|pages|chunks|runtime|css|image|media|kiIm\\-HICvF_M926dYpneT)/.+",
+      "headers": {
+        "cache-control": "public,max-age=31536000,immutable"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/index(?:/)?",
+      "headers": {
+        "x-matched-path": "/"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/((?!index$).*?)(?:/)?",
+      "headers": {
+        "x-matched-path": "/$1"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "src": "/.*",
+      "dest": "/404",
+      "status": 404,
+      "headers": {
+        "x-next-error-status": "404"
+      }
+    },
+    {
+      "src": "/.*",
+      "dest": "/500",
+      "status": 500,
+      "headers": {
+        "x-next-error-status": "500"
+      }
+    }
+  ],
+  "overrides": {
+    "404.html": {
+      "path": "404",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "500.html": {
+      "path": "500",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "_error.rsc.json": {
+      "path": "_error.rsc",
+      "contentType": "application/json"
+    },
+    "_app.rsc.json": {
+      "path": "_app.rsc",
+      "contentType": "application/json"
+    },
+    "_document.rsc.json": {
+      "path": "_document.rsc",
+      "contentType": "application/json"
+    },
+    "404.rsc.json": {
+      "path": "404.rsc",
+      "contentType": "application/json"
+    },
+    "__next_data_catchall.json": {
+      "path": "__next_data_catchall",
+      "contentType": "application/json"
+    },
+    "_next/static/not-found.txt": {
+      "contentType": "text/plain"
+    }
+  },
+  "framework": {
+    "slug": "nextjs",
+    "version": "14.2.5"
+  },
+  "crons": []
+}

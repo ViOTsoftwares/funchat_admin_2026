@@ -1,0 +1,7 @@
+var u={},W=(C,v,A)=>(u.__chunk_6272=(E,h,l)=>{"use strict";l.d(h,{Z:()=>N});var s=l(2428);let n=(...r)=>r.filter((e,t,o)=>!!e&&e.trim()!==""&&o.indexOf(e)===t).join(" ").trim(),m=r=>r.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase(),p=r=>r.replace(/^([A-Z])|[\s-_]+(\w)/g,(e,t,o)=>o?o.toUpperCase():t.toLowerCase()),c=r=>{let e=p(r);return e.charAt(0).toUpperCase()+e.slice(1)};var f={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"};let w=r=>{for(let e in r)if(e.startsWith("aria-")||e==="role"||e==="title")return!0;return!1},g=(0,s.forwardRef)(({color:r="currentColor",size:e=24,strokeWidth:t=2,absoluteStrokeWidth:o,className:i="",children:a,iconNode:k,...d},_)=>(0,s.createElement)("svg",{ref:_,...f,width:e,height:e,stroke:r,strokeWidth:o?24*Number(t)/Number(e):t,className:n("lucide",i),...!a&&!w(d)&&{"aria-hidden":"true"},...d},[...k.map(([b,x])=>(0,s.createElement)(b,x)),...Array.isArray(a)?a:[a]])),N=(r,e)=>{let t=(0,s.forwardRef)(({className:o,...i},a)=>(0,s.createElement)(g,{ref:a,iconNode:e,className:n(`lucide-${m(c(r))}`,`lucide-${r}`,o),...i}));return t.displayName=c(r),t}},u);export{W as __getNamedExports};
+/**
+* @license lucide-react v0.563.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
