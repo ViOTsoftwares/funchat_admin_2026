@@ -8,7 +8,7 @@ import { toastMessage } from "@/lib/toast.message";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Editor } from "@tinymce/tinymce-react";
-import { Config } from "@/config";
+import { ENV } from "@/config";
 import CardContainer from "@/components/CardContainer";
 import { CreateEmailTemplateApi } from "@/Api/emailTemplate";
 
@@ -96,7 +96,7 @@ const AddEmailTemplatePage = () => {
           />
 
           <Editor
-            apiKey={Config.TINY_KEY}
+            apiKey={ENV.TINY_KEY}
             init={{
               height: 450,
               menubar: false,

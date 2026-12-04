@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Editor } from "@tinymce/tinymce-react";
 import { CreateBlogApi } from "@/Api/blog";
-import { Config } from "@/config/index";
+import { ENV } from "@/config/index";
 import CardContainer from "@/components/CardContainer";
 
 const AddPage = () => {
@@ -111,7 +111,7 @@ const AddPage = () => {
           />
 
           <Editor
-            apiKey={Config.TINY_KEY}
+            apiKey={ENV.TINY_KEY}
             init={{
               height: 450,
               menubar: false,

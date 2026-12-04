@@ -11,7 +11,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Editor } from "@tinymce/tinymce-react";
 import { OneCMSApi, UpdateCMSApi } from "@/Api/cms";
-import { Config } from "@/config";
+import { ENV } from "@/config";
 import CardContainer from "@/components/CardContainer";
 
 const UpdatePage = () => {
@@ -128,7 +128,7 @@ const UpdatePage = () => {
           />
 
           <Editor
-            apiKey={Config.TINY_KEY}
+            apiKey={ENV.TINY_KEY}
             init={{
               height: 450,
               menubar: false,
@@ -150,7 +150,7 @@ const UpdatePage = () => {
             onEditorChange={(content: any) =>
               setFormValues((pre) => ({ ...pre, content: content }))
             }
-            //   initialValue="<p>Start writing... add lists, headers, and tables easily!</p>"
+          //   initialValue="<p>Start writing... add lists, headers, and tables easily!</p>"
           />
           {errors.content && (
             <p className="text-xs text-red-500">{errors.content}</p>
