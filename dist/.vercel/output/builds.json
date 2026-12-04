@@ -6,14 +6,14 @@
     "/snapshot/vercel-cli-binary-staging/pkg.js",
     "build"
   ],
-  "cliVersion": "68.0.0",
+  "cliVersion": "68.6.0",
   "detectedFramework": {
     "status": "skipped"
   },
   "builds": [
     {
       "require": "@vercel/next",
-      "requirePath": "/home/funkilq/.cache/com.vercel.cli/builders-vlt/7400789692c28666091c5382a42fdb71ed93e316b075c61efc503e46cc08aed3/node_modules/.vlt/~npm~@vercel+next@33.0.0/node_modules/@vercel/next/dist/index.js",
+      "requirePath": "/home/funkilq/.cache/com.vercel.cli/builders-vlt/861c6693a5d113442a4b94e79e8543b6be9ff8ef80baf47cb19a7fb79a0684a1/node_modules/.vlt/~npm~@vercel+next@35.0.1/node_modules/@vercel/next/dist/index.js",
       "apiVersion": 2,
       "src": "package.json",
       "use": "@vercel/next",

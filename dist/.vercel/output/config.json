@@ -72,7 +72,7 @@
       "continue": true
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/(.*).json",
       "dest": "/$1",
       "override": true,
       "continue": true,
@@ -102,7 +102,7 @@
         {
           "type": "header",
           "key": "x-prerender-revalidate",
-          "value": "6c6f34df79cdc6275f05c7b7efaf0e13"
+          "value": "bd53db5dd84e8fd898e53b44884c36d8"
         }
       ],
       "middlewarePath": "src/middleware",
@@ -119,7 +119,7 @@
           "key": "x-nextjs-data"
         }
       ],
-      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/index.json",
+      "dest": "/_next/data/kQH1O-tHyAwr6umav-p2I/index.json",
       "continue": true,
       "override": true
     },
@@ -131,7 +131,7 @@
           "key": "x-nextjs-data"
         }
       ],
-      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/$1.json",
+      "dest": "/_next/data/kQH1O-tHyAwr6umav-p2I/$1.json",
       "continue": true,
       "override": true
     },
@@ -171,7 +171,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/(.*).json",
       "dest": "/$1",
       "continue": true,
       "has": [
@@ -247,7 +247,7 @@
           "key": "x-nextjs-data"
         }
       ],
-      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/index.json",
+      "dest": "/_next/data/kQH1O-tHyAwr6umav-p2I/index.json",
       "continue": true
     },
     {
@@ -258,55 +258,55 @@
           "key": "x-nextjs-data"
         }
       ],
-      "dest": "/_next/data/kiIm-HICvF_M926dYpneT/$1.json",
+      "dest": "/_next/data/kQH1O-tHyAwr6umav-p2I/$1.json",
       "continue": true
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/admin/update\\-admin/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/admin/update\\-admin/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/admin/update-admin/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/ads/update\\-ad/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/ads/update\\-ad/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/ads/update-ad/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/blogs/update\\-blog/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/blogs/update\\-blog/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/blogs/update-blog/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/cms/update\\-cms/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/cms/update\\-cms/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/cms/update-cms/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/community\\-category/update\\-category/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/community\\-category/update\\-category/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/community-category/update-category/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/community\\-group/update\\-group/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/community\\-group/update\\-group/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/community-group/update-group/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/email\\-template/update\\-email\\-template/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/email\\-template/update\\-email\\-template/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/email-template/update-email-template/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/games/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/games/(?<nxtPslug>[^/]+?)(?:/)?.json$",
       "dest": "/games/[slug]?nxtPslug=$nxtPslug"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/module/update\\-module/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/module/update\\-module/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/module/update-module/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/products/update\\-product/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/products/update\\-product/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/products/update-product/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/projects/update\\-project/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/projects/update\\-project/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/projects/update-project/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/testimonial/update\\-testimonial/(?<nxtPid>[^/]+?)(?:/)?.json$",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/testimonial/update\\-testimonial/(?<nxtPid>[^/]+?)(?:/)?.json$",
       "dest": "/testimonial/update-testimonial/[id]?nxtPid=$nxtPid"
     },
     {
@@ -406,7 +406,7 @@
       "dest": "/testimonial/update-testimonial/[id]?nxtPid=$nxtPid"
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/(.*).json",
       "headers": {
         "x-nextjs-matched-path": "/$1"
       },
@@ -414,14 +414,14 @@
       "override": true
     },
     {
-      "src": "^/_next/data/kiIm\\-HICvF_M926dYpneT/(.*).json",
+      "src": "^/_next/data/kQH1O\\-tHyAwr6umav\\-p2I/(.*).json",
       "dest": "__next_data_catchall"
     },
     {
       "handle": "hit"
     },
     {
-      "src": "/_next/static/(?:[^/]+/pages|pages|chunks|runtime|css|image|media|kiIm\\-HICvF_M926dYpneT)/.+",
+      "src": "/_next/static/(?:[^/]+/pages|pages|chunks|runtime|css|image|media|kQH1O\\-tHyAwr6umav\\-p2I)/.+",
       "headers": {
         "cache-control": "public,max-age=31536000,immutable"
       },
@@ -473,12 +473,12 @@
       "path": "500",
       "contentType": "text/html; charset=utf-8"
     },
-    "_error.rsc.json": {
-      "path": "_error.rsc",
-      "contentType": "application/json"
-    },
     "_app.rsc.json": {
       "path": "_app.rsc",
+      "contentType": "application/json"
+    },
+    "_error.rsc.json": {
+      "path": "_error.rsc",
       "contentType": "application/json"
     },
     "_document.rsc.json": {
