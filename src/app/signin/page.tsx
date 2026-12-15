@@ -144,7 +144,7 @@ export default function SignIn() {
                 name="email"
                 value={email}
                 onChange={handleChange}
-                placeholder="admin@funchat.live"
+                placeholder="admin@funkilq.com"
                 className={`si-input ${errors.email ? "si-input-err" : ""}`}
                 autoComplete="email"
               />
