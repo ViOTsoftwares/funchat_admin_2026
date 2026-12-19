@@ -2,7 +2,7 @@
   "type": "Prerender",
   "expiration": false,
   "group": 1,
-  "bypassToken": "4544ffb0f9e5db770f9adcce2f467929",
+  "bypassToken": "fa7e9d7ca1e581c5de67a764538ef45e",
   "experimentalBypassFor": [
     {
       "type": "header",
