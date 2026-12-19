@@ -79,7 +79,8 @@ export default function GamesManagementPage() {
       setLoading(true);
       const res = await GetGameApi({ limit: 100 });
       if (res.success && res.result?.list) {
-        setGames(res.result.list);
+        const removed = ["last-runner", "mini-nitro-race", "nitro-race"];
+        setGames(res.result.list.filter((g: Game) => !removed.includes(g.slug)));
       } else {
         toastMessage(res.message || "Failed to load games", "error");
       }
@@ -404,9 +405,7 @@ export default function GamesManagementPage() {
                           background: game.color || "linear-gradient(135deg, #6366f1, #3b82f6)",
                         }}
                       >
-                        {game.slug === "last-runner"
-                          ? "🏃"
-                          : game.slug === "coin-rush"
+                        {game.slug === "coin-rush"
                           ? "🪙"
                           : game.slug === "laser-tag"
                           ? "🔫"

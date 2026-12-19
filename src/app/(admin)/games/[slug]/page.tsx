@@ -245,9 +245,7 @@ export default function GameControlPage() {
               background: formData.color || "linear-gradient(135deg, #6366f1, #3b82f6)",
             }}
           >
-            {formData.slug === "last-runner"
-              ? "🏃"
-              : formData.slug === "coin-rush"
+            {formData.slug === "coin-rush"
               ? "🪙"
               : formData.slug === "laser-tag"
               ? "🔫"
