@@ -228,7 +228,7 @@ export default function AdsListPage() {
     const res = await GetAdsApi(body);
     return {
       data: res?.data || [],
-      total: res?.data?.length || 0,
+      total: res?.count ?? res?.data?.length ?? 0,
     };
   };
 
